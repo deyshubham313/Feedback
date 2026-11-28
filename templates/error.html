@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Notice · Campus Voice{% endblock %}
+
+{% block body %}
+<section class="panel narrow" style="text-align: center; margin: 48px auto;">
+  <div style="font-size: 3rem; margin-bottom: 16px; animation: pulseGlow 2s infinite ease-in-out;">🛡️</div>
+  <h2 style="font-size: 1.8rem; margin-bottom: 12px; color: var(--ink);">{{ title or "Unable to process your request." }}</h2>
+  <p style="color: var(--ink-secondary); font-size: 1.1rem; line-height: 1.6; margin: 0 0 24px;">{{ text or "Please try again later." }}</p>
+  <p class="alt"><a href="{{ url_for('index') }}" class="btn ghost sm">Return to Home</a></p>
+</section>
+{% endblock %}

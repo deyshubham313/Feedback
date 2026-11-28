@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Voice · Secure Feedback Portal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Top Glassmorphism Navigation Bar -->
+  <header class="bar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="logo-icon">CV</span>
+      <span>Campus Voice</span>
+    </a>
+
+    <nav>
+      {% if me %}
+        <span class="user-pill">
+          <span>{{ me }}</span>
+          {% if role == 'admin' %}
+            <span class="role-badge admin-badge">Admin</span>
+          {% else %}
+            <span class="role-badge">Student</span>
+          {% endif %}
+        </span>
+        <a href="{{ url_for('admin' if role=='admin' else 'dashboard') }}">
+          {{ 'All feedback' if role=='admin' else 'My feedback' }}
+        </a>
+        <form method="post" action="{{ url_for('logout') }}" style="margin: 0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="link-btn" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Sign in</a>
+        <a class="btn sm" href="{{ url_for('register') }}">Create account</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}" role="alert">
+            <span>{{ msg }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block body %}{% endblock %}
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="custom-modal">
+    <div class="modal-box">
+      <h3>Delete Feedback?</h3>
+      <p>This action will permanently delete this feedback entry from the campus database. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost sm" id="modal-cancel-btn">Cancel</button>
+        <button type="button" class="btn danger sm" id="modal-confirm-btn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Hardened Footer -->
+  <footer>
+    <p>Your session ends automatically after 15 minutes of inactivity.</p>
+    <div class="security-badge-footer">
+      <span>🛡️ End-to-End Parameterized SQL • Role-Based Authorization • Protected Audit Logging</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

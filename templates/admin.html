@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}All Feedback · Campus Administration{% endblock %}
+
+{% block body %}
+<section>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+    <div>
+      <h2 style="display: inline-flex; align-items: center; gap: 12px; margin: 0;">
+        All feedback
+        <span class="role-badge" style="font-size: 0.9rem; padding: 2px 10px;">{{ items|length }}</span>
+      </h2>
+      <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-top: 6px;">
+        Review student submissions, filter by department category, and remove inappropriate content.
+      </p>
+    </div>
+  </div>
+
+  <!-- Interactive Category Filter Chips -->
+  <div class="chips">
+    <a class="chip {{ '' if active else 'on' }}" href="{{ url_for('admin') }}">All Categories</a>
+    {% for c in categories %}
+      <a class="chip {{ 'on' if active == c }}" href="{{ url_for('admin', category=c) }}">{{ c }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- Moderation Feedback Cards List -->
+  {% for i in items %}
+    <article class="card">
+      <header>
+        <span class="card-cat">{{ i.category }}</span>
+        <span class="card-author">{{ i.name }} · {{ i.email }}</span>
+        <time class="card-time">{{ i.created_at[:16] }}</time>
+      </header>
+
+      <p>{{ i.message }}</p>
+
+      <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+        <form method="post" action="{{ url_for('delete_feedback', fid=i.id) }}" data-confirm="Delete this feedback permanently?" style="margin: 0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="btn danger sm">
+            <span>🗑️ Delete</span>
+          </button>
+        </form>
+      </div>
+    </article>
+  {% else %}
+    <div class="empty">
+      <div class="empty-icon">📂</div>
+      <h3 style="font-size: 1.15rem; margin-bottom: 6px;">No feedback to show</h3>
+      <p>There are no feedback submissions matching the selected category.</p>
+    </div>
+  {% endfor %}
+</section>
+{% endblock %}

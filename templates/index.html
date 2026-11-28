@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Campus Voice · Secure College Feedback Portal{% endblock %}
+
+{% block body %}
+<section class="hero">
+  <div>
+    <h1>Tell the college what's working, and <span class="gradient-text">what needs change</span>.</h1>
+    <p class="lead">
+      Submit direct, structured feedback on academics, facilities, hostels, and campus services. 
+      Built with enterprise-grade role authorization, parameterized security, and tamper-resistant audit logging.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('register') }}">Share Feedback</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">Sign In</a>
+    </div>
+  </div>
+
+  <!-- Interactive Floating Preview Card -->
+  <div class="slip" aria-hidden="true">
+    <span class="slip-tag">Library Services</span>
+    <p>"Please keep the second-floor quiet study wing open until 10:00 PM during mid-term and final examination weeks."</p>
+    <div class="slip-footer">
+      <span>Submitted by verified student</span>
+      <span class="verified-pill">✔ Under Admin Review</span>
+    </div>
+  </div>
+</section>
+
+<!-- Security Highlights Feature Grid -->
+<section class="features-grid">
+  <div class="feature-box">
+    <div class="feature-icon">🔒</div>
+    <h3>Protected & Isolated</h3>
+    <p>Students can only see their own feedback. All inputs are sanitized, scrubbed of malicious scripts, and strictly bounded.</p>
+  </div>
+
+  <div class="feature-box">
+    <div class="feature-icon">🛡️</div>
+    <h3>Parameterized SQL</h3>
+    <p>Every database transaction uses prepared statements, neutralizing SQL injection vectors across all forms.</p>
+  </div>
+
+  <div class="feature-box">
+    <div class="feature-icon">📜</div>
+    <h3>Administrative Auditing</h3>
+    <p>Every admin action, record review, and moderation deletion is timestamped and recorded in an immutable audit trail.</p>
+  </div>
+</section>
+{% endblock %}
