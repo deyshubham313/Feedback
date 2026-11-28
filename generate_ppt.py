@@ -93,29 +93,70 @@ def create_presentation(output_path):
     set_slide_bg(s1, BG_DARK)
 
     # Title & Subtitle in single frame for perfect spacing
-    s1_tb = s1.shapes.add_textbox(Inches(1.0), Inches(1.8), Inches(11.333), Inches(3.5))
+    s1_tb = s1.shapes.add_textbox(Inches(1.0), Inches(0.9), Inches(11.333), Inches(3.2))
     s1_tf = s1_tb.text_frame
     s1_tf.word_wrap = True
 
     p = s1_tf.paragraphs[0]
     p.text = "Campus Voice"
-    p.font.size = Pt(44)
+    p.font.size = Pt(42)
     p.font.bold = True
     p.font.color.rgb = RGBColor(96, 165, 250) # Blue 400
-    p.space_after = Pt(4)
+    p.space_after = Pt(2)
 
     p2 = s1_tf.add_paragraph()
     p2.text = "Secure Online Feedback System"
-    p2.font.size = Pt(36)
+    p2.font.size = Pt(32)
     p2.font.bold = True
     p2.font.color.rgb = TEXT_WHITE
-    p2.space_after = Pt(18)
+    p2.space_after = Pt(12)
 
     p3 = s1_tf.add_paragraph()
     p3.text = "A hardened web application designed for universities with role-based access control, parameterized queries, strict input sanitization, and comprehensive audit logging."
-    p3.font.size = Pt(16)
+    p3.font.size = Pt(14)
     p3.font.color.rgb = RGBColor(203, 213, 225)
-    p3.space_after = Pt(30)
+    p3.space_after = Pt(10)
+
+    # Student Profile Card on Slide 1
+    prof_card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.0), Inches(3.9), Inches(11.333), Inches(1.8))
+    prof_card.fill.solid()
+    prof_card.fill.fore_color.rgb = RGBColor(30, 41, 59) # Slate 800
+    prof_card.line.color.rgb = RGBColor(59, 130, 246)   # Blue 500
+    prof_card.line.width = Pt(1.5)
+
+    prof_tb = s1.shapes.add_textbox(Inches(1.3), Inches(4.05), Inches(10.7), Inches(1.5))
+    prof_tf = prof_tb.text_frame
+    prof_tf.word_wrap = True
+    prof_p = prof_tf.paragraphs[0]
+    prof_p.text = "STUDENT & PROJECT DETAILS"
+    prof_p.font.size = Pt(11)
+    prof_p.font.bold = True
+    prof_p.font.color.rgb = RGBColor(147, 197, 253)
+    prof_p.space_after = Pt(8)
+
+    # 3 columns inside profile card: Name, Roll No, Branch
+    details_items = [
+        ("Student Name", "Shubham Dey"),
+        ("Roll Number", "2301420012"),
+        ("Program / Branch", "B.Tech CSE (Data Science)")
+    ]
+    det_x = Inches(1.3)
+    for label, val in details_items:
+        det_box = s1.shapes.add_textbox(det_x, Inches(4.45), Inches(3.4), Inches(1.0))
+        d_tf = det_box.text_frame
+        d_tf.word_wrap = True
+        p_lbl = d_tf.paragraphs[0]
+        p_lbl.text = label.upper()
+        p_lbl.font.size = Pt(9)
+        p_lbl.font.color.rgb = RGBColor(148, 163, 184)
+        p_lbl.space_after = Pt(2)
+        
+        p_val = d_tf.add_paragraph()
+        p_val.text = val
+        p_val.font.size = Pt(16)
+        p_val.font.bold = True
+        p_val.font.color.rgb = TEXT_WHITE
+        det_x += Inches(3.6)
 
     # Badges row
     badges = [
@@ -124,24 +165,24 @@ def create_presentation(output_path):
     badge_left = Inches(1.0)
     for b in badges:
         bw = Inches(2.6)
-        b_shape = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, badge_left, Inches(5.4), bw, Inches(0.5))
+        b_shape = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, badge_left, Inches(5.95), bw, Inches(0.45))
         b_shape.fill.solid()
-        b_shape.fill.fore_color.rgb = RGBColor(30, 41, 59)
-        b_shape.line.color.rgb = RGBColor(59, 130, 246)
+        b_shape.fill.fore_color.rgb = RGBColor(15, 23, 42)
+        b_shape.line.color.rgb = RGBColor(51, 65, 85)
         b_tf = b_shape.text_frame
         b_p = b_tf.paragraphs[0]
         b_p.text = b
-        b_p.font.size = Pt(11)
+        b_p.font.size = Pt(10)
         b_p.font.bold = True
         b_p.font.color.rgb = RGBColor(191, 219, 254)
         b_p.alignment = PP_ALIGN.CENTER
         badge_left += bw + Inches(0.25)
 
     # Footer author
-    f_tb = s1.shapes.add_textbox(Inches(1.0), Inches(6.4), Inches(11.333), Inches(0.5))
+    f_tb = s1.shapes.add_textbox(Inches(1.0), Inches(6.6), Inches(11.333), Inches(0.4))
     f_p = f_tb.text_frame.paragraphs[0]
-    f_p.text = "Repository: github.com/deyshubham313/Feedback  |  Developed by Shubham Dey"
-    f_p.font.size = Pt(12)
+    f_p.text = "GitHub Repository: https://github.com/deyshubham313/Feedback"
+    f_p.font.size = Pt(11)
     f_p.font.color.rgb = RGBColor(148, 163, 184)
 
     # -------------------------------------------------------------
@@ -495,16 +536,28 @@ def create_presentation(output_path):
         p.space_after = Pt(10)
 
     # Thank you footer
-    f_box = s10.shapes.add_textbox(Inches(0.8), Inches(6.4), Inches(11.733), Inches(0.5))
+    f_box = s10.shapes.add_textbox(Inches(0.8), Inches(6.25), Inches(11.733), Inches(0.8))
     f_p = f_box.text_frame.paragraphs[0]
-    f_p.text = "Thank You! Questions & Discussion Welcome. | GitHub: deyshubham313/Feedback"
-    f_p.font.size = Pt(14)
+    f_p.text = "Thank You! Questions & Discussion Welcome."
+    f_p.font.size = Pt(16)
     f_p.font.bold = True
-    f_p.font.color.rgb = RGBColor(148, 163, 184)
+    f_p.font.color.rgb = TEXT_WHITE
     f_p.alignment = PP_ALIGN.CENTER
+    f_p.space_after = Pt(4)
 
-    prs.save(output_path)
-    print(f"Presentation saved successfully to {output_path}")
+    f_p2 = f_box.text_frame.add_paragraph()
+    f_p2.text = "Presented by: Shubham Dey (Roll No: 2301420012) | B.Tech CSE (Data Science) | GitHub: deyshubham313/Feedback"
+    f_p2.font.size = Pt(12)
+    f_p2.font.color.rgb = RGBColor(148, 163, 184)
+    f_p2.alignment = PP_ALIGN.CENTER
+
+    try:
+        prs.save(output_path)
+        print(f"Presentation saved successfully to {output_path}")
+    except PermissionError:
+        alt_path = os.path.join(os.path.dirname(output_path), "Campus_Voice_Feedback_System_Updated.pptx")
+        prs.save(alt_path)
+        print(f"Primary file is currently open in PowerPoint. Saved updated presentation to {alt_path}")
 
 if __name__ == '__main__':
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Campus_Voice_Feedback_System.pptx")

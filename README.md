@@ -125,3 +125,12 @@ python -m pytest -v
 14. `test_rbac_user_denied_admin_access_with_403`: Verifies regular users receive HTTP 403 on admin endpoints and logs `RBAC_VIOLATION`.
 15. `test_session_inactivity_timeout`: Verifies that exceeding 15 minutes of inactivity clears the session and redirects to login.
 16. `test_generic_error_message_on_database_error`: Simulates a database failure (e.g. `Table feedback does not exist at localhost:3306`), verifies HTTP 500 displays "Unable to process your request. Please try again later.", verifies zero schema leakage, and confirms detailed exception is written to `logs/error.log`.
+
+---
+
+## 6. Author Details
+* **Student Name:** Shubham Dey
+* **Roll Number:** 2301420012
+* **Program / Branch:** B.Tech CSE (Data Science)
+* **GitHub Repository:** [deyshubham313/Feedback](https://github.com/deyshubham313/Feedback)
+
